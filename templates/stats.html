@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+  <h2>Estatísticas</h2>
+
+  <ul class="list-group my-3">
+    <li class="list-group-item">Total de pacientes: <strong>{{ total }}</strong></li>
+    <li class="list-group-item">Idade média: <strong>{{ media }}</strong></li>
+    <li class="list-group-item">Paciente mais novo: <strong>{% if mais_novo %}{{ mais_novo[0] }} ({{ mais_novo[1] }} anos){% else %}—{% endif %}</strong></li>
+    <li class="list-group-item">Paciente mais velho: <strong>{% if mais_velho %}{{ mais_velho[0] }} ({{ mais_velho[1] }} anos){% else %}—{% endif %}</strong></li>
+  </ul>
+
+  <a href="{{ url_for('export_docx') }}" class="btn btn-outline-primary">Exportar relatório (.docx)</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+  <h2>Pacientes</h2>
+
+  <form class="row g-2 mb-3" method="get" action="{{ url_for('buscar') }}">
+    <div class="col-auto">
+      <input type="text" class="form-control" name="q" placeholder="Buscar por nome" value="{{ query or '' }}">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary">Buscar</button>
+      <a href="{{ url_for('listar') }}" class="btn btn-outline-secondary ms-1">Limpar</a>
+    </div>
+  </form>
+
+  {% if pacientes %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nome</th>
+          <th>Idade</th>
+          <th>Telefone</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pacientes %}
+          <tr>
+            <td>{{ p['id'] }}</td>
+            <td>{{ p['nome'] }}</td>
+            <td>{{ p['idade'] }}</td>
+            <td>{{ p['telefone'] }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nenhum paciente encontrado.</p>
+  {% endif %}
+</div>
+{% endblock %}

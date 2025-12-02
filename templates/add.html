@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+  <h2>Cadastrar paciente</h2>
+  <form method="post" action="{{ url_for('adicionar') }}">
+    <div class="mb-3">
+      <label class="form-label">Nome</label>
+      <input class="form-control" name="nome" required maxlength="120">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Idade</label>
+      <input class="form-control" name="idade" type="number" min="0" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Telefone</label>
+      <input class="form-control" name="telefone" maxlength="40">
+    </div>
+    <button class="btn btn-success">Salvar</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary ms-2">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

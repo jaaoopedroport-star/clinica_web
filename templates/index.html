@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-4 bg-white rounded shadow-sm">
+  <h1>Bem-vindo à Clínica Vida+</h1>
+  <p class="lead">Sistema local para cadastro e controle básico de pacientes.</p>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Cadastrar paciente</h5>
+          <p class="card-text">Adicione um novo paciente ao sistema.</p>
+          <a href="{{ url_for('adicionar') }}" class="btn btn-primary">Cadastrar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Listar / Buscar</h5>
+          <p class="card-text">Veja todos os pacientes ou busque pelo nome.</p>
+          <a href="{{ url_for('listar') }}" class="btn btn-primary">Listar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Estatísticas</h5>
+          <p class="card-text">Ver número total, idade média, mais novo e mais velho.</p>
+          <a href="{{ url_for('estatisticas') }}" class="btn btn-primary">Ver estatísticas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
